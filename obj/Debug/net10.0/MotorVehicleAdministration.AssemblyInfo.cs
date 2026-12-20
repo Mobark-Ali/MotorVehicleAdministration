@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MotorVehicleAdministration")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+42eb480935a915876fe3069d044e2aef5d1245da")]
 [assembly: System.Reflection.AssemblyProductAttribute("MotorVehicleAdministration")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MotorVehicleAdministration")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
