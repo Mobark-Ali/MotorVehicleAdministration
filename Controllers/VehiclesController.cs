@@ -117,6 +117,7 @@ public class VehiclesController : ControllerBase
         };
 
         _context.Vehicles.Add(vehicle);
+        await _context.SaveChangesAsync();
         
         var userId = User.FindFirst(
             System.Security.Claims.ClaimTypes.NameIdentifier
@@ -165,8 +166,26 @@ public class VehiclesController : ControllerBase
             if (vehicle.DepartmentId != departmentId)
                 return Forbid();
         }
+        
+        var userId = User.FindFirst(
+            System.Security.Claims.ClaimTypes.NameIdentifier
+        )?.Value;
+
+        var oldPlateNumber = vehicle.PlateNumber;
 
         vehicle.PlateNumber = dto.PlateNumber;
+
+        var auditLog = new AuditLog
+        {
+            UserId = userId ?? "Unknown",
+            Action = "VehicleUpdated",
+            EntityName = "Vehicle",
+            EntityId = vehicle.Id.ToString(),
+            Details = $"Vehicle with plate {oldPlateNumber} was updated to {vehicle.PlateNumber}.",
+            CreatedAt = DateTime.UtcNow
+        };
+
+        _context.AuditLogs.Add(auditLog);
 
         await _context.SaveChangesAsync();
 
