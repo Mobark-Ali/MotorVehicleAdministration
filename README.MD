@@ -60,6 +60,7 @@ MotorVehicleAdministration/
 │   └── SameDepartmentHandler.cs
 │
 ├── Controllers/
+|   ├── AuditLogsController.cs
 │   ├── AuthController.cs
 │   └── VehiclesController.cs
 │
