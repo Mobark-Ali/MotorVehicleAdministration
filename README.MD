@@ -153,7 +153,7 @@ The API will be available at the local address displayed in your terminal.
 | POST | `/api/vehicles` | Register a vehicle |
 | PUT | `/api/vehicles/{id}` | Update a vehicle |
 | DELETE | `/api/vehicles/{id}` | Delete a vehicle |
-| GET | `/api/vehicles/audit-logs` | Retrieve audit history |
+| GET | `/api/auditlogs` | Retrieve audit history |
 
 ## Testing
 
