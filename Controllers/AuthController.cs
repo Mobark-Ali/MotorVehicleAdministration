@@ -93,6 +93,14 @@ public class AuthController : ControllerBase
             lockoutOnFailure: true
         );
 
+        if (result.IsLockedOut)
+        {
+            return StatusCode(423, new
+            {
+                message = "Account is temporarily locked. Try again later."
+            });
+        }
+
         if (!result.Succeeded)
         {
             return Unauthorized(new
@@ -193,5 +201,63 @@ public class AuthController : ControllerBase
         }
 
         return Ok(new { message = $"User role changed to {newRole} successfully." });
+    }
+
+    [HttpPost("forgot-password")]
+    public async Task<IActionResult> ForgotPassword(
+        ForgotPasswordDto dto)
+    {
+        var user = await _userManager.FindByEmailAsync(dto.Email);
+
+        if (user == null)
+        {
+            return Ok(new
+            {
+                message = "If the account exists, reset instructions will be sent."
+            });
+        }
+
+        var token = await _userManager.GeneratePasswordResetTokenAsync(user);
+
+        // Development only: return token for Postman testing.
+        return Ok(new
+        {
+            message = "Password reset token generated.",
+            token
+        });
+    }
+
+    [HttpPost("reset-password")]
+    public async Task<IActionResult> ResetPassword(
+        ResetPasswordDto dto)
+    {
+        var user = await _userManager.FindByEmailAsync(dto.Email);
+
+        if (user == null)
+        {
+            return BadRequest(new
+            {
+                message = "Invalid password reset request."
+            });
+        }
+
+        var result = await _userManager.ResetPasswordAsync(
+            user,
+            dto.Token,
+            dto.NewPassword
+        );
+
+        if (!result.Succeeded)
+        {
+            return BadRequest(new
+            {
+                errors = result.Errors.Select(e => e.Description)
+            });
+        }
+
+        return Ok(new
+        {
+            message = "Password reset successfully."
+        });
     }
 }
